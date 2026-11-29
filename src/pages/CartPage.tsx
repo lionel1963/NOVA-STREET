@@ -147,7 +147,11 @@ export function CartPage({ onNavigate }: CartPageProps) {
                   >
                     <ResilientImage
                       src={item.image}
-                      alt={item.name}
+                      alt={`${item.name} — ${item.color}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={896}
+                      height={1200}
                       className="w-full h-full object-cover"
                     />
                   </a>
@@ -193,6 +197,7 @@ export function CartPage({ onNavigate }: CartPageProps) {
 
                       <button
                         type="button"
+                        aria-label={`Retirer ${item.name} (${item.size} · ${item.color}) du panier`}
                         onClick={() => handleRemoveItem(item.productId, item.color, item.size)}
                         className="min-h-[44px] px-2 font-label text-label-lg text-light-error underline whitespace-nowrap cursor-pointer"
                       >

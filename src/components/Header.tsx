@@ -30,6 +30,7 @@ export function Header({ currentView, onNavigate }: HeaderProps) {
         >
           <a
             href="#/"
+            aria-current={currentView === 'home' ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault();
               onNavigate({ view: 'home' });
@@ -44,6 +45,7 @@ export function Header({ currentView, onNavigate }: HeaderProps) {
           </a>
           <a
             href="#/catalogue"
+            aria-current={currentView === 'catalogue' ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault();
               onNavigate({ view: 'catalogue' });

@@ -98,7 +98,7 @@ export function CataloguePage({ onNavigate }: CataloguePageProps) {
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
         aria-label="Produits de la collection"
       >
-        {visibleProducts.map((product) => {
+        {visibleProducts.map((product, index) => {
           const primaryVariant = product.variants[0];
           const productHref = `#/produit/${product.id}`;
 
@@ -120,6 +120,10 @@ export function CataloguePage({ onNavigate }: CataloguePageProps) {
                 <ResilientImage
                   src={primaryVariant.image}
                   alt={primaryVariant.alt}
+                  loading={index >= 2 ? 'lazy' : 'eager'}
+                  decoding="async"
+                  width={896}
+                  height={1200}
                   className="w-full h-full object-cover"
                 />
               </a>

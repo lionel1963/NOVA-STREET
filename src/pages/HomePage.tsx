@@ -43,6 +43,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <ResilientImage
             src={HERO_IMAGE.src}
             alt={HERO_IMAGE.alt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            width={1200}
+            height={896}
             className="w-full h-full object-cover"
           />
         </div>

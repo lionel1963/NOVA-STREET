@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, Ruler, X } from 'lucide-react';
 import { ResilientImage } from '../components/ResilientImage';
 import { useCart } from '../context/CartContext';
@@ -29,6 +29,17 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
   const [specsOpen, setSpecsOpen] = useState<boolean>(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState<boolean>(false);
 
+  const sizeGuideTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const sizeGuideDialogRef = useRef<HTMLDivElement | null>(null);
+  const sizeGuideCloseRef = useRef<HTMLButtonElement | null>(null);
+
+  const closeSizeGuide = useCallback(() => {
+    setSizeGuideOpen(false);
+    requestAnimationFrame(() => {
+      sizeGuideTriggerRef.current?.focus();
+    });
+  }, []);
+
   useEffect(() => {
     setSelectedColor(product.variants[0].name);
     setSelectedSize(null);
@@ -41,14 +52,43 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
 
   useEffect(() => {
     if (!sizeGuideOpen) return;
+
+    const focusTimer = requestAnimationFrame(() => {
+      sizeGuideCloseRef.current?.focus();
+    });
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSizeGuideOpen(false);
+        e.preventDefault();
+        closeSizeGuide();
+        return;
+      }
+
+      if (e.key === 'Tab' && sizeGuideDialogRef.current) {
+        const focusable = Array.from(
+          sizeGuideDialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [sizeGuideOpen]);
+    return () => {
+      cancelAnimationFrame(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [sizeGuideOpen, closeSizeGuide]);
 
   const activeVariant =
     product.variants.find((v) => v.name === selectedColor) ?? product.variants[0];
@@ -106,6 +146,10 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
                   <ResilientImage
                     src={variant.image}
                     alt={variant.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width={896}
+                    height={1200}
                     className="w-full h-full object-cover"
                   />
                 </button>
@@ -117,13 +161,19 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
             <ResilientImage
               src={activeVariant.image}
               alt={activeVariant.alt}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width={896}
+              height={1200}
               className="w-full h-full object-cover"
             />
           </div>
         </div>
 
-        {/* Right Modular Inspector */}
-        <div className="lg:col-span-5 flex flex-col gap-4 p-6 bg-light-surface-container-lowest border border-light-outline rounded-md">
+        {/* Right Modular Inspector + CTA */}
+        <div className="lg:col-span-5 flex flex-col gap-4">
+          <div className="flex flex-col gap-4 p-6 bg-light-surface-container-lowest border border-light-outline rounded-md">
           <div className="flex items-baseline justify-between gap-3">
             <h1 className="font-headline text-headline-md uppercase text-light-on-surface">
               {product.name}
@@ -137,7 +187,11 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
             <span className="font-mono text-label-sm uppercase text-light-on-surface-variant">
               COULEUR : <strong className="text-light-on-surface">{activeVariant.name}</strong>
             </span>
-            <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Sélectionner une couleur"
+            >
               {product.variants.map((variant) => {
                 const isSelected = variant.name === activeVariant.name;
                 return (
@@ -171,7 +225,10 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
                 )}
               </span>
               <button
+                ref={sizeGuideTriggerRef}
                 type="button"
+                aria-haspopup="dialog"
+                aria-expanded={sizeGuideOpen}
                 onClick={() => setSizeGuideOpen(true)}
                 className="inline-flex items-center gap-1.5 min-h-[36px] font-mono text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary underline underline-offset-4 whitespace-nowrap cursor-pointer"
               >
@@ -186,6 +243,7 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
               }`}
               role="group"
               aria-label="Sélectionner une taille"
+              aria-describedby={!selectedSize ? 'size-selection-help' : undefined}
             >
               {product.sizes.map((size) => {
                 const isSelected = size === selectedSize;
@@ -209,6 +267,7 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
 
             {!selectedSize && (
               <p
+                id="size-selection-help"
                 role={sizeError ? 'alert' : undefined}
                 className={`font-body text-body-md ${
                   sizeError
@@ -249,6 +308,7 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
               <button
                 type="button"
                 aria-expanded={descOpen}
+                aria-controls="product-description-panel"
                 onClick={() => setDescOpen((prev) => !prev)}
                 className="w-full flex items-center justify-between cursor-pointer font-title text-title-md uppercase text-left"
               >
@@ -261,7 +321,10 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
                 />
               </button>
               {descOpen && (
-                <p className="mt-2 font-body text-body-md text-light-on-surface-variant">
+                <p
+                  id="product-description-panel"
+                  className="mt-2 font-body text-body-md text-light-on-surface-variant"
+                >
                   {product.description}
                 </p>
               )}
@@ -271,6 +334,7 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
               <button
                 type="button"
                 aria-expanded={specsOpen}
+                aria-controls="product-specs-panel"
                 onClick={() => setSpecsOpen((prev) => !prev)}
                 className="w-full flex items-center justify-between cursor-pointer font-title text-title-md uppercase text-left"
               >
@@ -283,7 +347,7 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
                 />
               </button>
               {specsOpen && (
-                <div className="mt-2 flex flex-col gap-2">
+                <div id="product-specs-panel" className="mt-2 flex flex-col gap-2">
                   <p className="font-body text-body-md text-light-on-surface-variant">
                     Données techniques d&apos;exemple présentées à titre indicatif en attente de
                     validation atelier.
@@ -297,29 +361,30 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
               )}
             </div>
           </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="w-full inline-flex items-center justify-center min-h-[48px] px-8 py-3 bg-light-primary text-light-on-primary border border-light-outline rounded-md font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-100 whitespace-nowrap cursor-pointer"
+          >
+            AJOUTER AU PANIER
+          </button>
         </div>
       </section>
-
-      <div className="mt-auto pt-4 flex justify-end">
-        <button
-          type="button"
-          onClick={handleAdd}
-          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-8 py-3 bg-light-primary text-light-on-primary border border-light-outline rounded-md font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-100 whitespace-nowrap cursor-pointer"
-        >
-          AJOUTER AU PANIER
-        </button>
-      </div>
 
       {/* Size Guide Modal (No fabricated measurements) */}
       {sizeGuideOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-          onClick={() => setSizeGuideOpen(false)}
+          onClick={closeSizeGuide}
         >
           <div
+            ref={sizeGuideDialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="size-guide-title"
+            aria-describedby="size-guide-description"
             className="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline rounded-md p-6 flex flex-col gap-4"
             onClick={(e) => e.stopPropagation()}
           >
@@ -336,16 +401,17 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
                 </h2>
               </div>
               <button
+                ref={sizeGuideCloseRef}
                 type="button"
                 aria-label="Fermer le guide des tailles"
-                onClick={() => setSizeGuideOpen(false)}
+                onClick={closeSizeGuide}
                 className="inline-flex items-center justify-center w-[40px] h-[40px] border border-light-outline rounded-md hover:bg-light-surface-container cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <p className="font-body text-body-md text-light-on-surface">
+            <p id="size-guide-description" className="font-body text-body-md text-light-on-surface">
               {FIT_NOTES[product.id] ?? 'Coupe structurée.'} Les mesures exactes par taille (en
               centimètres) ne sont pas encore publiées et seront ajoutées dès validation des fiches
               techniques définitives.
@@ -377,7 +443,7 @@ export function ProductPage({ productId, onNavigate }: ProductPageProps) {
             <div className="flex justify-end pt-2">
               <button
                 type="button"
-                onClick={() => setSizeGuideOpen(false)}
+                onClick={closeSizeGuide}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-2 bg-light-secondary text-light-on-secondary border border-light-outline rounded-md font-label text-label-lg uppercase hover:bg-light-primary hover:text-light-on-primary transition-colors duration-100 cursor-pointer"
               >
                 FERMER
