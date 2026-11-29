@@ -1,0 +1,6 @@
+{
+  "name": "NOVA STREET",
+  "description": "Boutique de mode urbaine NOVA STREET — Accueil, catalogue, fiche produit interactive et panier indicatif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

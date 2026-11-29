@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA STREET — Accueil (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="500ec9af1bef6559===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-crimson': '#9E1B24',
+        'accent-charcoal': '#1C2026',
+        'success': '#1B6E3E',
+        'on-success': '#FFFFFF',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#1C2026',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E8F0',
+        'light-on-secondary-container': '#181C22',
+        'light-tertiary': '#003F52',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D7DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#EBEEF6',
+        'light-surface-container-high': '#E5E8F0',
+        'light-surface-container-highest': '#DFE2EB',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#E5E8F0',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#181C22',
+        'light-outline-variant': '#C3C6CF',
+        'light-inverse-surface': '#1C2026',
+        'light-inverse-on-surface': '#EEF1F9',
+        'dark-primary': '#FFB3AF',
+        'dark-on-primary': '#68000E',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#DFE2EB',
+        'dark-on-secondary': '#181C22',
+        'dark-secondary-container': '#262A30',
+        'dark-on-secondary-container': '#DFE2EB',
+        'dark-tertiary': '#8FCFEC',
+        'dark-on-tertiary': '#003545',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101419',
+        'dark-on-background': '#DFE2EB',
+        'dark-surface': '#101419',
+        'dark-surface-dim': '#101419',
+        'dark-surface-bright': '#353940',
+        'dark-surface-container-lowest': '#0A0E14',
+        'dark-surface-container-low': '#181C22',
+        'dark-surface-container': '#1C2026',
+        'dark-surface-container-high': '#262A30',
+        'dark-surface-container-highest': '#31353B',
+        'dark-on-surface': '#DFE2EB',
+        'dark-surface-variant': '#262A30',
+        'dark-on-surface-variant': '#A8ABB3',
+        'dark-outline': '#A8ABB3',
+        'dark-outline-variant': '#353940',
+        'dark-inverse-surface': '#DFE2EB',
+        'dark-inverse-on-surface': '#181C22',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '6px',
+        'lg': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Archivo Black"', 'sans-serif'],
+        'headline': ['"Archivo Black"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-price': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'banner-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between bg-light-surface">
+
+    <!-- Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline">
+      <div class="max-w-[1280px] mx-auto px-2xl py-lg flex items-center justify-between gap-xl">
+        <a href="../01-accueil-desktop/AccueilDesktop.html" class="font-headline text-headline-md uppercase tracking-tight text-light-on-surface">
+          <span data-design-text-token="headline-md">NOVA STREET</span>
+        </a>
+        <a href="../04-panier-desktop/PanierDesktop.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voir mon panier (1 article)" class="relative inline-flex items-center justify-center w-[44px] h-[44px] bg-light-surface-container-lowest text-light-on-surface border border-light-outline rounded-md hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-xs -right-xs inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs bg-light-primary text-light-on-primary rounded-sm font-mono text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">1</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-2xl py-3xl flex flex-col gap-3xl">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-lg">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-primary tracking-wider">
+            COLLECTION 01 · MODE URBAINE
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-light-on-surface text-balance">
+            Le style urbain, autrement.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            NOVA STREET lance sa première collection de vêtements et accessoires urbains. Découvre des coupes structurées et une boutique pensée pour aller à l&#39;essentiel.
+          </p>
+          <div class="flex flex-wrap items-center gap-md pt-sm">
+            <a href="../02-catalogue-desktop/CatalogueDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[64px] px-3xl py-lg bg-light-primary text-light-on-primary border border-light-outline rounded-md uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg whitespace-nowrap">DÉCOUVRIR LA COLLECTION</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 relative aspect-[4/3] bg-light-surface-container-low border border-light-outline rounded-sm overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAofekzg0wLTHG_BQvk8_BR7BDKyHKRlBVU9rJ55jqJucTa1TGinnSMb2ePnWe_9MgeGvXmqkk1FeChcPPRldhKFTv7P9_1rse892A-z-l2w_ooNrxrylT7XXM0Q2g3gfuIDPcZr9DF7zyani6OVVJXEaT4auL33q4qvDgU52kXEw9myrDwNjDl3Aeyn0c-DT4wY7p_DpvVnywAkwfBy8JmXAuVdykJ-fyXvY9zm_Re8jCfDRtSWsj3xQ" alt="Collection urbaine NOVA STREET — Visuel d&#39;exemple" class="w-full h-full object-cover" data-stitch-original-src="a62f7693cd9407ca===../../images/hero_collection.jpg">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="absolute top-md left-md inline-flex items-center px-sm py-xs bg-light-inverse-surface text-light-inverse-on-surface rounded-sm font-mono text-label-sm uppercase">
+            <span data-design-text-token="label-sm">VISUEL EXEMPLE</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Brand Intro Strip -->
+      <section class="grid grid-cols-12 gap-xl p-xl bg-light-surface-container-low border border-light-outline rounded-sm items-center">
+        <div class="col-span-4">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">
+            L&#39;univers NOVA STREET
+          </h2>
+        </div>
+        <div class="col-span-8">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Jeune marque indépendante issue de la scène urbaine. Ce prototype présente le parcours complet — accueil, catalogue, fiche produit et panier indicatif — sans création de compte ni paiement.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline bg-light-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-2xl py-lg flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant uppercase">NOVA STREET · PROTOTYPE UI/UX SANS PAIEMENT</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant">Visuels et prix fictifs d&#39;exemple</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
